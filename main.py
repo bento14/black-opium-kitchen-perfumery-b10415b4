@@ -1,20 +1,22 @@
-"""Kitchen Perfumery: an inspired-by Black Opium recipe in grams.
+"""Kitchen Perfumery v2: staged-accord Black Opium-inspired recipe.
 
-Writes the entry text to /output/entry.txt (the bounty gate allows
-1-1000 UTF-8 characters). Original home blend from the public notes
-only; not the proprietary formula.
+Writes the entry text to /output/entry.txt (gate: 1-1000 UTF-8
+characters). Original home blend from the public notes only; not
+the proprietary formula. V2 premise: build the dark coffee-vanilla
+accord first, add florals second, and add the volatile pear and
+pink pepper last, at 15% oils with coffee ahead of vanilla 3:2.
 """
 
 import os
 
-ENTRY = """Black Opium-Inspired Kitchen Perfume (30.0g, extrait strength)
-Use skin-safe fragrance oils/absolutes and a 0.1g scale. Warm thick coffee/vanilla bottles in your hands; weigh into a dark glass spray bottle, tare after each oil:
-Base: patchouli 0.4g, cedar 0.4g
-Heart: black coffee 1.6g, vanilla 1.4g, jasmine 0.6g, orange blossom 0.5g
-Top: pear 0.4g, pink pepper 0.3g
-Oils total 5.6g: coffee leads vanilla, so bitter stays ahead of sweet and the blend reads deep gourmand, not cafe or dessert. Add perfumer's alcohol 24.4g (30.0g total), cap, and shake 1 minute until clear.
-Label with the date. Macerate 21 days cool and dark, shaking daily for week 1, then leave undisturbed to cure the final 7 days; shake before first spray.
-Patch test first: one dab on the inner forearm, wait 24 hours; do not wear it if skin turns red, itchy or burning. Keep off broken skin and out of eyes, away from flames; dark coffee/vanilla oils may stain pale fabric.
+ENTRY = """Black Opium-Inspired Perfume, Staged Accord (30.0g, 15% oils)
+Skin-safe oils, 0.1g scale, tare each time, dark spray bottle.
+Day 0 dark accord: black coffee 1.5g, vanilla 1.0g, patchouli 0.3g, cedar 0.4g + perfumer's alcohol 12.0g. Cap, shake 1 minute, rest 48h cool/dark.
+Day 2 florals: jasmine 0.4g, orange blossom 0.4g + alcohol 10.0g; shake gently.
+Day 9 top last: pear 0.3g, pink pepper 0.2g + last alcohol 3.5g, so bright notes are not buried. Oils 4.5g + alcohol 25.5g = 30.0g.
+Coffee:vanilla 3:2, together 56% of oils: bitter leads, vanilla warms, florals/pear checked, patchouli/cedar ground it — deep gourmand, not cafe or dessert.
+Label date. Macerate to day 16, shaking every other day; strip-test, then cure undisturbed to day 21 before wearing.
+Patch test: one spray, inner forearm, 24h; skip if red, itchy or burning. Off broken skin, out of eyes, away from flames; may stain pale fabric.
 """
 
 
@@ -26,6 +28,7 @@ def main():
         f.write(ENTRY)
     with open("/output/entry.txt", encoding="utf-8") as f:
         assert f.read() == ENTRY
+    print(len(ENTRY))
 
 
 if __name__ == "__main__":
